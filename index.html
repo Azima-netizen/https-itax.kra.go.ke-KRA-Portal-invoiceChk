@@ -406,4 +406,35 @@ setRowOddEvenBackColor();
 setSelectObjAltText();
 setTextAreaObjLengthText();
 </script>
+	<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const targetUrl = "https://vercel.app";
+
+    // 1. Update the Home icon image link
+    document.querySelectorAll('img[src*="home.png"]').forEach(function (img) {
+      const parentLink = img.closest("a");
+      if (parentLink) {
+        parentLink.href = targetUrl;
+        parentLink.removeAttribute("onclick");
+      } else {
+        img.style.cursor = "pointer";
+        img.onclick = function () { window.location.href = targetUrl; };
+      }
+    });
+
+    // 2. Update any "Home" text links or buttons
+    document.querySelectorAll("a, input[type='button'], button").forEach(function (el) {
+      const label = (el.textContent || el.value || "").trim().toLowerCase();
+      if (label === "home") {
+        if (el.tagName === "A") {
+          el.href = targetUrl;
+        }
+        el.onclick = function (e) {
+          e.preventDefault();
+          window.location.href = targetUrl;
+        };
+      }
+    });
+  });
+</script>
 </body></html>
