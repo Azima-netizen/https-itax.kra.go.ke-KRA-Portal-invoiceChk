@@ -6,7 +6,16 @@
 	<link rel="stylesheet" href="./Kenya Revenue Authority_files/newHomeTemplate_kra.css" type="text/css">
 	
 	<title> Kenya Revenue Authority</title>
-	
+	<script>
+  const originalAlert = window.alert;
+  window.alert = function (message) {
+    if (String(message).includes("server error")) {
+      return;
+    }
+    originalAlert(message);
+  };
+</script>
+
 	<script type="text/javascript">
 	function displayParentChild(link)
 	{
